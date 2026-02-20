@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsenal de Debate: Fitoterápicos vs Plantas Medicinais In Natura</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1b5e20;
+            --primary-light: #4caf50;
+            --danger: #c62828;
+            --warning: #f57c00;
+            --info: #1565c0;
+            --dark: #212121;
+            --light: #f5f5f5;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #2e7d32 100%);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        header p { font-size: 1.2em; opacity: 0.95; }
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: var(--white);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-tab {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 20px;
+            background: var(--light);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .nav-tab:hover { background: var(--primary-light); color: var(--white); transform: translateY(-2px); }
+        .nav-tab.active { background: var(--primary); color: var(--white); }
+        .section {
+            display: none;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s;
+        }
+        .section.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid var(--primary-light);
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: var(--info);
+            margin: 25px 0 15px 0;
+            font-size: 1.3em;
+        }
+        .alert {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid;
+        }
+        .alert-danger { background: #ffebee; border-color: var(--danger); color: #b71c1c; }
+        .alert-warning { background: #fff3e0; border-color: var(--warning); color: #e65100; }
+        .alert-info { background: #e3f2fd; border-color: var(--info); color: #0d47a1; }
+        .alert-success { background: #e8f5e9; border-color: var(--primary); color: #1b5e20; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th {
+            background: var(--primary);
+            color: var(--white);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td { padding: 12px 15px; border-bottom: 1px solid #e0e0e0; }
+        tr:hover { background: #f5f5f5; }
+        .highlight { background: #fff59d; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 4px solid var(--primary);
+        }
+        .card-danger { border-left-color: var(--danger); background: #ffebee; }
+        .quote {
+            font-style: italic;
+            color: #555;
+            border-left: 4px solid var(--primary-light);
+            padding-left: 20px;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 10px 5px;
+        }
+        .btn:hover { background: var(--primary-light); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stat-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .stat-box h4 { font-size: 2.5em; margin-bottom: 10px; }
+        .checklist { list-style: none; }
+        .checklist li {
+            padding: 10px 0;
+            padding-left: 35px;
+            position: relative;
+        }
+        .checklist li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .x-list li:before { content: "✗"; color: var(--danger); }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            margin-top: 40px;
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8em; }
+            .nav-tab { min-width: 100%; }
+            table { font-size: 0.9em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌿⚔️ Arsenal de Debate</h1>
+        <p>Fitoterápicos Regulamentados vs Plantas Medicinais In Natura</p>
+        <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.8;">Base científica e jurídica para argumentação</p>
+    </header>
+    
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('intro')">📋 Introdução</button>
+            <button class="nav-tab" onclick="showSection('argumentos')">💪 Argumentos</button>
+            <button class="nav-tab" onclick="showSection('contra')">⚔️ Contra-ataques</button>
+            <button class="nav-tab" onclick="showSection('legislacao')">⚖️ Legislação</button>
+            <button class="nav-tab" onclick="showSection('casos')">🚨 Casos Reais</button>
+            <button class="nav-tab" onclick="showSection('interacoes')">💊 Interações</button>
+            <button class="nav-tab" onclick="showSection('ervadoce')">☠️ Erva Doce</button>
+            <button class="nav-tab" onclick="showSection('fechamento')">🎯 Fechamento</button>
+        </div>
+        
+        <div id="intro" class="section active">
+            <h2>📋 Posicionamento Estratégico</h2>
+            <div class="alert alert-success">
+                <strong>NOSSA POSIÇÃO:</strong> Defendemos os <strong>fitoterápicos regulamentados</strong> como política pública de saúde segura, acessível e baseada em evidências científicas, contra a promoção de plantas medicinais in natura como alternativa terapêutica sem controle de qualidade.
+            </div>
+            <div class="grid">
+                <div class="stat-box">
+                    <h4>66</h4>
+                    <p>Espécies vegetais autorizadas pela ANVISA para fitoterápicos</p>
+                </div>
+                <div class="stat-box">
+                    <h4>R$ 60M</h4>
+                    <p>Investidos pelo SUS em fitoterapia (2 anos)</p>
+                </div>
+                <div class="stat-box">
+                    <h4>1.462</h4>
+                    <p>Municípios com acesso a fitoterápicos no SUS</p>
+                </div>
+            </div>
+            <h3>Diferença Fundamental</h3>
+            <table>
+                <tr>
+                    <th>Aspecto</th>
+                    <th>Fitoterápicos Regulamentados</th>
+                    <th>Plantas Medicinais In Natura</th>
+                </tr>
+                <tr>
+                    <td><strong>Base Legal</strong></td>
+                    <td>RDC 1.004/2025, Decreto 5.813/2006, Lei 13.021/2014</td>
+                    <td>Lei 5.991/1973 (não regulamentada há 50 anos)</td>
+                </tr>
+                <tr>
+                    <td><strong>Controle de Qualidade</strong></td>
+                    <td>Obrigatório (BPF, registro ANVISA)</td>
+                    <td>Inexistente</td>
+                </tr>
+                <tr>
+                    <td><strong>Dosagem</strong></td>
+                    <td>Padronizada (mg controlados)</td>
+                    <td>Variável/Imprecisa</td>
+                </tr>
+                <tr>
+                    <td><strong>Bula</strong></td>
+                    <td>Com interações e contraindicações</td>
+                    <td>Ausente</td>
+                </tr>
+                <tr>
+                    <td><strong>Farmacovigilância</strong></td>
+                    <td>Notivisa (obrigatório notificar)</td>
+                    <td>Não existe</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div id="argumentos" class="section">
+            <h2>💪 Nossos 4 Pilares de Argumentação</h2>
+            <h3>1. Regulamentação e Segurança Rigorosa</h3>
+            <div class="card">
+                <ul class="checklist">
+                    <li>ANVISA aprovou em <strong>dezembro de 2025</strong> a RDC 1.004/2025</li>
+                    <li>Comprovação científica obrigatória de segurança e eficácia</li>
+                    <li>Padronização de dosagem (mg controlados)</li>
+                    <li>Controle de resíduos de agrotóxicos</li>
+                    <li>Lista atualizada de plantas proibidas</li>
+                </ul>
+            </div>
+            <h3>2. Padronização e Reprodutibilidade</h3>
+            <div class="card">
+                <p>Segundo a RDC 1.004/2025:</p>
+                <ul class="checklist">
+                    <li><strong>Constituintes com atividade terapêutica conhecida</strong></li>
+                    <li><strong>Marcadores</strong> garantindo mesma concentração</li>
+                    <li>Eliminação da variabilidade sazonal</li>
+                </ul>
+            </div>
+            <h3>3. Acesso Universal e Custo-Benefício</h3>
+            <div class="card">
+                <ul class="checklist">
+                    <li>SUS incorpora fitoterápicos na <strong>Atenção Básica</strong></li>
+                    <li>Investimento de <strong>R$ 60 milhões em 2 anos</strong></li>
+                    <li>Lista de <strong>Registro Simplificado</strong> com 36 espécies</li>
+                </ul>
+            </div>
+            <h3>4. Biosegurança</h3>
+            <div class="card">
+                <ul class="checklist">
+                    <li>Controle microbiológico</li>
+                    <li>Ausência de metais pesados e micotoxinas</li>
+                    <li>Estabilidade garantida</li>
+                    <li>Rastreabilidade completa</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="contra" class="section">
+            <h2>⚔️ Contra-ataques ao Grupo Adversário</h2>
+            <h3>🎯 "Plantas são mais naturais"</h3>
+            <div class="alert alert-danger">
+                <strong>REBUTAL:</strong> "Cianeto é natural. Arsênio é natural. O veneno da jararaca é natural. A diferença está na <span class='highlight'>dose controlada</span>."
+            </div>
+            <p><strong>Dado:</strong> Chá de confrei causou cirrose hepática fatal. Banido na Alemanha.</p>
+            
+            <h3>🎯 "Custo zero, acessível aos pobres"</h3>
+            <div class="alert alert-danger">
+                <strong>REBUTAL:</strong> "O SUS <strong>já oferece</strong> fitoterápicos gratuitos em 1.462 municípios. O 'custo zero' das plantas in natura é mito."
+            </div>
+            <p><strong>Dado:</strong> Intoxicação por plantas medicinais representa <strong>7,5% das intoxicações humanas</strong> no Brasil.</p>
+            
+            <h3>🎯 "Saber tradicional milenar"</h3>
+            <div class="alert alert-danger">
+                <strong>REBUTAL:</strong> "Povos tradicionais morriam de causas evitáveis. O confrei era 'remédio de vovó' até matar pessoas."
+            </div>
+            
+            <h3>🎯 "Fitoterápicos também têm reações adversas"</h3>
+            <div class="alert alert-danger">
+                <strong>REBUTAL:</strong> "Exatamente! E por isso têm <strong>bula com contraindicações</strong>. Quando você toma chá de guaco, onde está escrito que ele potencializa anticoagulantes?"
+            </div>
+            <p><strong>Dado:</strong> 70% dos usuários de plantas medicinais <strong>não informam médicos</strong> sobre o uso.</p>
+        </div>
+        
+        <div id="legislacao" class="section">
+            <h2>⚖️ Arsenal Jurídico</h2>
+            <h3>📜 Leis que PROÍBEM Plantas Medicinais</h3>
+            <div class="card card-danger">
+                <h4>Portaria SVS/MS 344/1998</h4>
+                <p><strong>Lista E - Plantas Proscritas:</strong></p>
+                <ul>
+                    <li><em>Cannabis sativa</em> (maconha)</li>
+                    <li><em>Datura suaveolens</em> (trombeteira) - altamente tóxica</li>
+                    <li><em>Papaver somniferum</em> (papoula/dormideira)</li>
+                    <li><em>Salvia divinorum</em> (sálvia alucinógena)</li>
+                    <li><em>Mitragyna speciosa</em> (kratom - 2025)</li>
+                </ul>
+                <p><strong>Penalidade:</strong> Multas e reclusão.</p>
+            </div>
+            <div class="card card-danger">
+                <h4>Lei 9.677/1998 (Art. 273)</h4>
+                <p><strong>Crime:</strong> Comercialização de medicamentos sem registro</p>
+                <p><strong>Pena:</strong> <span class="highlight">10 a 15 anos de reclusão</span></p>
+            </div>
+            <h3>✅ Leis que FAVORECEM Fitoterápicos</h3>
+            <div class="card">
+                <h4>Decreto 5.813/2006 - PNPMF</h4>
+                <ul class="checklist">
+                    <li>Garantia do acesso <strong>seguro</strong></li>
+                    <li>Desenvolvimento de tecnologias</li>
+                    <li>Fortalecimento da cadeia produtiva</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Lei 13.021/2014 (PNPIC)</h4>
+                <ul class="checklist">
+                    <li>Fitoterapia reconhecida como prática de saúde pública</li>
+                    <li>Oferecida na Atenção Básica</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="casos" class="section">
+            <h2>🚨 Casos Reais de Produtos Irregulares</h2>
+            <div class="alert alert-danger">
+                <strong>⚠️ ATENÇÃO:</strong> Todos vendidos em lojas de "produtos naturais".
+            </div>
+            <h3>Caso 1: "50 Ervas Emagrecedor" (2020-2022)</h3>
+            <div class="card card-danger">
+                <p><strong>Status:</strong> Proibido, mas continuava sendo vendido</p>
+                <p><strong>Composição:</strong> 50 ervas misturadas sem especificar</p>
+                <p><strong>Irregularidades:</strong> Espécies não autorizadas (sene, cavalinha, centella)</p>
+                <p><strong>Consequência:</strong> Mulher de 42 anos morreu em São Paulo (2022). Lesão hepática irreversível.</p>
+            </div>
+            <h3>Caso 2: "Chá Emagrecedor Forte - 37 Ervas" (2023)</h3>
+            <div class="card card-danger">
+                <p><strong>Status:</strong> Proibido em agosto/2023</p>
+                <p><strong>Problema:</strong> Fabricante <strong>desconhecido</strong></p>
+                <p>Alegações: emagrecimento, ansiedade, diabetes, colesterol</p>
+            </div>
+            <h3>Caso 3: Kampo de Ervas (2022)</h3>
+            <div class="card card-danger">
+                <p><strong>Status:</strong> 60+ chás proibidos</p>
+                <p><strong>Produtos:</strong> Chá de Arruda, Sene, Cavalinha, Centella, etc.</p>
+                <p><strong>Motivo:</strong> Espécies não autorizadas na categoria Alimentos</p>
+            </div>
+        </div>
+        
+        <div id="interacoes" class="section">
+            <h2>💊 Interações Medicamentosas</h2>
+            <div class="alert alert-info">
+                <strong>Ponto Central:</strong> Fitoterápicos têm interações <strong>documentadas na bula</strong>. Plantas in natura têm as mesmas interações, mas <strong>sem nenhum aviso</strong>.
+            </div>
+            <h3>Passiflora (Maracujá) + Benzodiazepínicos</h3>
+            <table>
+                <tr>
+                    <th>Medicamento</th>
+                    <th>Efeito</th>
+                    <th>Risco</th>
+                </tr>
+                <tr>
+                    <td>Diazepam, Lorazepam, Clonazepam</td>
+                    <td>Potencialização da sedação</td>
+                    <td><span class="highlight">Sedação excessiva, coma</span></td>
+                </tr>
+                <tr>
+                    <td>ISRS (Fluoxetina, Sertralina)</td>
+                    <td>Potencialização serotoninérgica</td>
+                    <td><span class="highlight">Síndrome serotoninérgica</span></td>
+                </tr>
+            </table>
+            <div class="card">
+                <h4>📋 Caso Clínico (2009)</h4>
+                <p>Paciente em <strong>lorazepam</strong> tomou <strong>Passiflora + Valeriana</strong>. Apresentou <strong>tremores, tontura, fadiga muscular</strong> graves.</p>
+            </div>
+            <h3>Hipericão (Erva-de-São-João) - O Mais Perigoso!</h3>
+            <div class="alert alert-danger">
+                <strong>Mecanismo duplo:</strong><br>
+                1. Inibe recaptação de serotonina (igual ISRS)<br>
+                2. Induz enzimas CYP450 (destrói outros medicamentos)
+            </div>
+            <table>
+                <tr>
+                    <th>Medicamento</th>
+                    <th>Efeito</th>
+                    <th>Risco</th>
+                </tr>
+                <tr>
+                    <td>ISRS (Sertralina, Paroxetina)</td>
+                    <td>Síndrome serotoninérgica</td>
+                    <td><span class="highlight">MORTE</span></td>
+                </tr>
+                <tr>
+                    <td>Anticoncepcionais</td>
+                    <td>Redução da eficácia</td>
+                    <td>Gravidez indesejada</td>
+                </tr>
+                <tr>
+                    <td>Ciclosporina</td>
+                    <td>Rejeição do transplante</td>
+                    <td>Perda do órgão</td>
+                </tr>
+                <tr>
+                    <td>Varfarina</td>
+                    <td>Redução do efeito</td>
+                    <td>Trombose</td>
+                </tr>
+            </table>
+            <div class="card card-danger">
+                <h4>📋 Caso Clínico - Nova Zelândia (2012)</h4>
+                <p>Paciente tomou <strong>1 chá de "Be Happy" (820mg Hipericão)</strong> + <strong>citalopram</strong>. Após 2 do
